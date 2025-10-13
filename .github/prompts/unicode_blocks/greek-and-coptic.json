@@ -1,0 +1,354 @@
+{
+  "block": "Greek and Coptic",
+  "count": 58,
+  "characters": [
+    {
+      "decimal": 913,
+      "hex": "U+0391",
+      "char": "Β",
+      "name": "Character 913"
+    },
+    {
+      "decimal": 914,
+      "hex": "U+0392",
+      "char": "Γ",
+      "name": "Character 914"
+    },
+    {
+      "decimal": 915,
+      "hex": "U+0393",
+      "char": "Δ",
+      "name": "Character 915"
+    },
+    {
+      "decimal": 916,
+      "hex": "U+0394",
+      "char": "Ε",
+      "name": "Character 916"
+    },
+    {
+      "decimal": 917,
+      "hex": "U+0395",
+      "char": "Ζ",
+      "name": "Character 917"
+    },
+    {
+      "decimal": 918,
+      "hex": "U+0396",
+      "char": "Η",
+      "name": "Character 918"
+    },
+    {
+      "decimal": 919,
+      "hex": "U+0397",
+      "char": "Θ",
+      "name": "Character 919"
+    },
+    {
+      "decimal": 920,
+      "hex": "U+0398",
+      "char": "Ι",
+      "name": "Character 920"
+    },
+    {
+      "decimal": 921,
+      "hex": "U+0399",
+      "char": "Κ",
+      "name": "Character 921"
+    },
+    {
+      "decimal": 922,
+      "hex": "U+039A",
+      "char": "Λ",
+      "name": "Character 922"
+    },
+    {
+      "decimal": 923,
+      "hex": "U+039B",
+      "char": "Μ",
+      "name": "Character 923"
+    },
+    {
+      "decimal": 924,
+      "hex": "U+039C",
+      "char": "Ν",
+      "name": "Character 924"
+    },
+    {
+      "decimal": 925,
+      "hex": "U+039D",
+      "char": "Ξ",
+      "name": "Character 925"
+    },
+    {
+      "decimal": 926,
+      "hex": "U+039E",
+      "char": "Ο",
+      "name": "Character 926"
+    },
+    {
+      "decimal": 927,
+      "hex": "U+039F",
+      "char": "Π",
+      "name": "Character 927"
+    },
+    {
+      "decimal": 928,
+      "hex": "U+03A0",
+      "char": "Ρ",
+      "name": "Character 928"
+    },
+    {
+      "decimal": 929,
+      "hex": "U+03A1",
+      "char": "΢",
+      "name": "Character 929"
+    },
+    {
+      "decimal": 930,
+      "hex": "U+03A2",
+      "char": "Σ",
+      "name": "Character 930"
+    },
+    {
+      "decimal": 931,
+      "hex": "U+03A3",
+      "char": "Τ",
+      "name": "Character 931"
+    },
+    {
+      "decimal": 932,
+      "hex": "U+03A4",
+      "char": "Υ",
+      "name": "Character 932"
+    },
+    {
+      "decimal": 933,
+      "hex": "U+03A5",
+      "char": "Φ",
+      "name": "Character 933"
+    },
+    {
+      "decimal": 934,
+      "hex": "U+03A6",
+      "char": "Χ",
+      "name": "Character 934"
+    },
+    {
+      "decimal": 935,
+      "hex": "U+03A7",
+      "char": "Ψ",
+      "name": "Character 935"
+    },
+    {
+      "decimal": 936,
+      "hex": "U+03A8",
+      "char": "Ω",
+      "name": "Character 936"
+    },
+    {
+      "decimal": 937,
+      "hex": "U+03A9",
+      "char": "Ϊ",
+      "name": "Character 937"
+    },
+    {
+      "decimal": 938,
+      "hex": "U+03AA",
+      "char": "Ϋ",
+      "name": "Character 938"
+    },
+    {
+      "decimal": 939,
+      "hex": "U+03AB",
+      "char": "ά",
+      "name": "Character 939"
+    },
+    {
+      "decimal": 940,
+      "hex": "U+03AC",
+      "char": "έ",
+      "name": "Character 940"
+    },
+    {
+      "decimal": 941,
+      "hex": "U+03AD",
+      "char": "ή",
+      "name": "Character 941"
+    },
+    {
+      "decimal": 942,
+      "hex": "U+03AE",
+      "char": "ί",
+      "name": "Character 942"
+    },
+    {
+      "decimal": 943,
+      "hex": "U+03AF",
+      "char": "ΰ",
+      "name": "Character 943"
+    },
+    {
+      "decimal": 944,
+      "hex": "U+03B0",
+      "char": "α",
+      "name": "Character 944"
+    },
+    {
+      "decimal": 945,
+      "hex": "U+03B1",
+      "char": "β",
+      "name": "Character 945"
+    },
+    {
+      "decimal": 946,
+      "hex": "U+03B2",
+      "char": "γ",
+      "name": "Character 946"
+    },
+    {
+      "decimal": 947,
+      "hex": "U+03B3",
+      "char": "δ",
+      "name": "Character 947"
+    },
+    {
+      "decimal": 948,
+      "hex": "U+03B4",
+      "char": "ε",
+      "name": "Character 948"
+    },
+    {
+      "decimal": 949,
+      "hex": "U+03B5",
+      "char": "ζ",
+      "name": "Character 949"
+    },
+    {
+      "decimal": 950,
+      "hex": "U+03B6",
+      "char": "η",
+      "name": "Character 950"
+    },
+    {
+      "decimal": 951,
+      "hex": "U+03B7",
+      "char": "θ",
+      "name": "Character 951"
+    },
+    {
+      "decimal": 952,
+      "hex": "U+03B8",
+      "char": "ι",
+      "name": "Character 952"
+    },
+    {
+      "decimal": 953,
+      "hex": "U+03B9",
+      "char": "κ",
+      "name": "Character 953"
+    },
+    {
+      "decimal": 954,
+      "hex": "U+03BA",
+      "char": "λ",
+      "name": "Character 954"
+    },
+    {
+      "decimal": 955,
+      "hex": "U+03BB",
+      "char": "μ",
+      "name": "Character 955"
+    },
+    {
+      "decimal": 956,
+      "hex": "U+03BC",
+      "char": "ν",
+      "name": "Character 956"
+    },
+    {
+      "decimal": 957,
+      "hex": "U+03BD",
+      "char": "ξ",
+      "name": "Character 957"
+    },
+    {
+      "decimal": 958,
+      "hex": "U+03BE",
+      "char": "ο",
+      "name": "Character 958"
+    },
+    {
+      "decimal": 959,
+      "hex": "U+03BF",
+      "char": "π",
+      "name": "Character 959"
+    },
+    {
+      "decimal": 960,
+      "hex": "U+03C0",
+      "char": "ρ",
+      "name": "Character 960"
+    },
+    {
+      "decimal": 961,
+      "hex": "U+03C1",
+      "char": "ς",
+      "name": "Character 961"
+    },
+    {
+      "decimal": 962,
+      "hex": "U+03C2",
+      "char": "σ",
+      "name": "Character 962"
+    },
+    {
+      "decimal": 963,
+      "hex": "U+03C3",
+      "char": "τ",
+      "name": "Character 963"
+    },
+    {
+      "decimal": 964,
+      "hex": "U+03C4",
+      "char": "υ",
+      "name": "Character 964"
+    },
+    {
+      "decimal": 965,
+      "hex": "U+03C5",
+      "char": "φ",
+      "name": "Character 965"
+    },
+    {
+      "decimal": 966,
+      "hex": "U+03C6",
+      "char": "χ",
+      "name": "Character 966"
+    },
+    {
+      "decimal": 967,
+      "hex": "U+03C7",
+      "char": "ψ",
+      "name": "Character 967"
+    },
+    {
+      "decimal": 968,
+      "hex": "U+03C8",
+      "char": "ω",
+      "name": "Character 968"
+    },
+    {
+      "decimal": 969,
+      "hex": "U+03C9",
+      "char": "N",
+      "name": "Character 969"
+    },
+    {
+      "decimal": 997,
+      "hex": "U+03E5",
+      "char": "✎",
+      "name": "Character 997"
+    }
+  ]
+}

@@ -1,0 +1,559 @@
+#include "main_window.h"
+#include "theme_manager.h"
+#include "clipboard_manager.h"
+#include "windows_wrappers.h"
+#include <shellapi.h>
+#include <windowsx.h>
+#include <commctrl.h>
+#include <shlwapi.h>
+#include <array>
+
+#pragma comment(lib, "user32.lib")
+#pragma comment(lib, "gdi32.lib")
+#pragma comment(lib, "comctl32.lib")
+#pragma comment(lib, "shlwapi.lib")
+
+namespace windows_paths_util {
+
+// Static member initialization
+bool main_window::is_class_registered_ = false;
+
+// Control IDs
+constexpr int ID_LISTVIEW = 1001;
+constexpr int ID_BTN_OPEN = 1002;
+constexpr int ID_BTN_COPY = 1003;
+constexpr int ID_BTN_ADD = 1004;
+constexpr int ID_BTN_EDIT = 1005;
+constexpr int ID_BTN_DELETE = 1006;
+
+// Static initialization helper to ensure common controls are initialized once
+static bool initialize_common_controls_once() {
+    static bool initialized = false;
+    if (!initialized) {
+        // Try multiple initialization approaches for maximum compatibility
+
+        // Method 1: Initialize all common controls
+        INITCOMMONCONTROLSEX icex{};
+        icex.dwSize = sizeof(INITCOMMONCONTROLSEX);
+        icex.dwICC = ICC_WIN95_CLASSES | ICC_LISTVIEW_CLASSES | ICC_BAR_CLASSES | ICC_STANDARD_CLASSES;
+
+        BOOL result = InitCommonControlsEx(&icex);
+
+        if (!result) {
+            DWORD error = GetLastError();
+            wchar_t msg[512];
+            wsprintfW(msg, L"InitCommonControlsEx failed! Error: %lu\nAttempting fallback initialization...", error);
+            MessageBoxW(nullptr, msg, L"Warning", MB_OK | MB_ICONWARNING);
+
+            // Method 2: Try the deprecated but sometimes more reliable InitCommonControls
+            InitCommonControls();
+
+            // Method 3: Try again with just ListView classes
+            icex.dwICC = ICC_LISTVIEW_CLASSES;
+            result = InitCommonControlsEx(&icex);
+
+            if (!result) {
+                error = GetLastError();
+                wsprintfW(msg, L"All initialization methods failed! Error: %lu", error);
+                MessageBoxW(nullptr, msg, L"Initialization Error", MB_OK | MB_ICONERROR);
+                // Continue anyway - sometimes it works despite returning FALSE
+            }
+        }
+
+        initialized = true;
+    }
+    return true;
+}
+
+main_window::main_window(HINSTANCE instance)
+    : instance_(instance) {
+    // Initialize common controls before anything else
+    if (!initialize_common_controls_once()) {
+        throw std::runtime_error("Failed to initialize common controls");
+    }
+    register_window_class(instance);
+}
+
+void main_window::register_window_class(HINSTANCE instance) {
+    if (is_class_registered_) {
+        return;
+    }
+
+    brush_handle background_brush(CreateSolidBrush(theme_manager::dark_background));
+
+    WNDCLASSW wc{};
+    wc.lpfnWndProc = window_proc;
+    wc.hInstance = instance;
+    wc.lpszClassName = class_name_;
+    wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+    wc.hbrBackground = background_brush.release();
+
+    if (RegisterClassW(&wc) != 0) {
+        is_class_registered_ = true;
+    }
+}
+
+bool main_window::create(int cmd_show) {
+    hwnd_ = CreateWindowExW(
+        0,
+        class_name_,
+        L"",
+        WS_OVERLAPPEDWINDOW | WS_VISIBLE,
+        CW_USEDEFAULT, CW_USEDEFAULT,
+        700, 550,
+        nullptr,
+        nullptr,
+        instance_,
+        this
+    );
+
+    if (hwnd_ == nullptr) {
+        MessageBoxW(nullptr, L"Failed to create main window!", L"Error", MB_OK | MB_ICONERROR);
+        return false;
+    }
+
+    ShowWindow(hwnd_, cmd_show);
+    UpdateWindow(hwnd_);
+
+    return true;
+}
+
+int main_window::run_message_loop() {
+    MSG msg{};
+
+    while (GetMessageW(&msg, nullptr, 0, 0)) {
+        TranslateMessage(&msg);
+        DispatchMessageW(&msg);
+    }
+
+    return static_cast<int>(msg.wParam);
+}
+
+LRESULT CALLBACK main_window::window_proc(
+    HWND hwnd,
+    UINT msg,
+    WPARAM wparam,
+    LPARAM lparam
+) noexcept {
+    main_window* window = nullptr;
+
+    if (msg == WM_CREATE) {
+        auto* create_struct = reinterpret_cast<CREATESTRUCT*>(lparam);
+        window = static_cast<main_window*>(create_struct->lpCreateParams);
+        SetWindowLongPtrW(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(window));
+    } else {
+        window = reinterpret_cast<main_window*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
+    }
+
+    if (window == nullptr) {
+        return DefWindowProcW(hwnd, msg, wparam, lparam);
+    }
+
+    switch (msg) {
+    case WM_CREATE:
+        window->create_controls();
+        window->initialize_paths();
+        theme_manager::enable_mica_effect(hwnd);
+        theme_manager::apply_dark_mode(hwnd);
+        InvalidateRect(hwnd, nullptr, TRUE);
+        UpdateWindow(hwnd);
+        return 0;
+
+    case WM_COMMAND:
+        window->handle_command(wparam);
+        return 0;
+
+    case WM_SIZE:
+        window->handle_size(lparam);
+        return 0;
+
+    case WM_NOTIFY:
+        window->handle_notify(lparam);
+        return CDRF_NOTIFYITEMDRAW;
+
+    case WM_DRAWITEM:
+        window->handle_draw_item(lparam);
+        return TRUE;
+
+    case WM_PAINT:
+        window->handle_paint();
+        return 0;
+
+    case WM_ERASEBKGND: {
+        HDC hdc = reinterpret_cast<HDC>(wparam);
+        RECT rect{};
+        GetClientRect(hwnd, &rect);
+
+        brush_handle brush(CreateSolidBrush(theme_manager::dark_background));
+        FillRect(hdc, &rect, brush.get());
+        return TRUE;
+    }
+
+    case WM_THEMECHANGED:
+        theme_manager::enable_mica_effect(hwnd);
+        InvalidateRect(hwnd, nullptr, TRUE);
+        return 0;
+
+    case WM_DESTROY:
+        PostQuitMessage(0);
+        return 0;
+
+    default:
+        return DefWindowProcW(hwnd, msg, wparam, lparam);
+    }
+}
+
+void main_window::create_controls() {
+    // Common controls are now initialized in the constructor
+
+    // Create dialog manager
+    dialog_ = std::make_unique<dialog_manager>(instance_);
+
+    // Test if the ListView class is registered
+    WNDCLASSW wc{};
+    if (!GetClassInfoW(nullptr, L"SysListView32", &wc)) {
+        DWORD error = GetLastError();
+        wchar_t msg[512];
+        wsprintfW(msg, L"SysListView32 class not registered! Error: %lu\nThis means InitCommonControlsEx did not properly register the ListView class.\n\nTrying to load comctl32.dll explicitly...", error);
+        MessageBoxW(hwnd_, msg, L"Debug", MB_OK | MB_ICONWARNING);
+
+        // Try loading comctl32.dll explicitly
+        HMODULE hComCtl = LoadLibraryW(L"comctl32.dll");
+        if (hComCtl) {
+            wsprintfW(msg, L"Successfully loaded comctl32.dll at: 0x%p", hComCtl);
+            MessageBoxW(hwnd_, msg, L"Debug", MB_OK);
+        }
+    }
+
+    // Create ListView - use string literal to ensure correct class name
+    HWND list_hwnd = CreateWindowExW(
+        WS_EX_CLIENTEDGE,
+        L"SysListView32",  // Use string literal instead of WC_LISTVIEWW macro
+        L"",
+        WS_CHILD | WS_VISIBLE | LVS_REPORT | LVS_SINGLESEL,
+        10, 10, 660, 420,
+        hwnd_,
+        reinterpret_cast<HMENU>(static_cast<UINT_PTR>(ID_LISTVIEW)),
+        instance_,
+        nullptr
+    );
+
+    if (list_hwnd == nullptr) {
+        DWORD error = GetLastError();
+        wchar_t msg[256];
+        wsprintfW(msg, L"Failed to create ListView! Error: %lu", error);
+        MessageBoxW(hwnd_, msg, L"Error", MB_OK | MB_ICONERROR);
+        return;
+    }
+
+    list_view_ = std::make_unique<list_view_manager>(list_hwnd);
+    list_view_->initialize_columns(L"📁 Folder Path", 640);
+    list_view_->apply_dark_theme();
+
+    // Create buttons
+    btn_open_ = CreateWindowW(
+        L"BUTTON", L"Open Selected",
+        WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+        10, 400, 160, 40,
+        hwnd_, reinterpret_cast<HMENU>(static_cast<UINT_PTR>(ID_BTN_OPEN)),
+        instance_, nullptr
+    );
+
+    btn_copy_ = CreateWindowW(
+        L"BUTTON", L"Copy Selected",
+        WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+        180, 400, 160, 40,
+        hwnd_, reinterpret_cast<HMENU>(static_cast<UINT_PTR>(ID_BTN_COPY)),
+        instance_, nullptr
+    );
+
+    btn_add_ = CreateWindowW(
+        L"BUTTON", L"Add",
+        WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+        350, 400, 100, 40,
+        hwnd_, reinterpret_cast<HMENU>(static_cast<UINT_PTR>(ID_BTN_ADD)),
+        instance_, nullptr
+    );
+
+    btn_edit_ = CreateWindowW(
+        L"BUTTON", L"Edit",
+        WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+        460, 400, 100, 40,
+        hwnd_, reinterpret_cast<HMENU>(static_cast<UINT_PTR>(ID_BTN_EDIT)),
+        instance_, nullptr
+    );
+
+    btn_delete_ = CreateWindowW(
+        L"BUTTON", L"Delete",
+        WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+        570, 400, 100, 40,
+        hwnd_, reinterpret_cast<HMENU>(static_cast<UINT_PTR>(ID_BTN_DELETE)),
+        instance_, nullptr
+    );
+
+    // Apply themes to buttons
+    theme_manager::apply_modern_theme(btn_open_, L"DarkMode_Explorer");
+    theme_manager::apply_modern_theme(btn_copy_, L"DarkMode_Explorer");
+    theme_manager::apply_modern_theme(btn_add_, L"DarkMode_Explorer");
+    theme_manager::apply_modern_theme(btn_edit_, L"DarkMode_Explorer");
+    theme_manager::apply_modern_theme(btn_delete_, L"DarkMode_Explorer");
+}
+
+void main_window::initialize_paths() {
+    std::wstring username = get_current_username();
+
+    paths_ = {
+        expand_environment_variables(
+            L"%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+        ),
+        L"C:\\Users\\" + username + L"\\AppData\\",
+        L"C:\\Users\\" + username + L"\\AppData\\Local",
+        L"C:\\Users\\" + username + L"\\AppData\\Local\\nvim",
+        L"C:\\Users\\" + username + L"\\Documents\\WindowsPowerShell\\"
+    };
+
+    if (list_view_) {
+        list_view_->update_items(paths_);
+    }
+}
+
+void main_window::handle_command(WPARAM wparam) {
+    switch (LOWORD(wparam)) {
+    case ID_BTN_OPEN:
+        open_selected_path();
+        break;
+    case ID_BTN_COPY:
+        copy_selected_path();
+        break;
+    case ID_BTN_ADD:
+        add_new_path();
+        break;
+    case ID_BTN_EDIT:
+        edit_selected_path();
+        break;
+    case ID_BTN_DELETE:
+        delete_selected_path();
+        break;
+    default:
+        break;
+    }
+}
+
+void main_window::handle_size(LPARAM lparam) {
+    int width = LOWORD(lparam);
+    int height = HIWORD(lparam);
+
+    if (list_view_) {
+        MoveWindow(list_view_->get_handle(), 10, 10, width - 20, height - 70, TRUE);
+    }
+
+    MoveWindow(btn_open_, 10, height - 50, 160, 40, TRUE);
+    MoveWindow(btn_copy_, 180, height - 50, 160, 40, TRUE);
+    MoveWindow(btn_add_, 350, height - 50, 100, 40, TRUE);
+    MoveWindow(btn_edit_, 460, height - 50, 100, 40, TRUE);
+    MoveWindow(btn_delete_, 570, height - 50, 100, 40, TRUE);
+}
+
+void main_window::handle_notify(LPARAM lparam) {
+    auto* hdr = reinterpret_cast<LPNMHDR>(lparam);
+
+    if (hdr->idFrom != ID_LISTVIEW) {
+        return;
+    }
+
+    if (hdr->code == NM_CUSTOMDRAW) {
+        auto* pnmcd = reinterpret_cast<LPNMLVCUSTOMDRAW>(lparam);
+
+        if (pnmcd->nmcd.dwDrawStage == CDDS_PREPAINT) {
+            SetBkColor(pnmcd->nmcd.hdc, theme_manager::dark_background);
+            // Return value handled by window_proc
+        } else if (pnmcd->nmcd.dwDrawStage == CDDS_ITEMPREPAINT) {
+            pnmcd->clrText = theme_manager::dark_text;
+            pnmcd->clrTextBk = theme_manager::dark_background;
+            // Return value handled by window_proc
+        }
+    } else if (hdr->code == LVN_ITEMACTIVATE) {
+        open_selected_path();
+    } else if (hdr->code == NM_RCLICK) {
+        copy_selected_path();
+    }
+}
+
+void main_window::handle_draw_item(LPARAM lparam) {
+    auto* lpdis = reinterpret_cast<LPDRAWITEMSTRUCT>(lparam);
+
+    if (lpdis->CtlType != ODT_BUTTON) {
+        return;
+    }
+
+    HDC hdc = lpdis->hDC;
+    RECT rect = lpdis->rcItem;
+
+    bool is_pressed = (lpdis->itemState & ODS_SELECTED) != 0;
+    bool is_focused = (lpdis->itemState & ODS_FOCUS) != 0;
+
+    COLORREF bg_color = is_pressed ? theme_manager::dark_background : theme_manager::dark_control;
+    COLORREF border_color = is_focused ? theme_manager::dark_focused_border : theme_manager::dark_border;
+
+    brush_handle brush(CreateSolidBrush(bg_color));
+    FillRect(hdc, &rect, brush.get());
+
+    pen_handle pen(CreatePen(PS_SOLID, 1, border_color));
+    HPEN old_pen = static_cast<HPEN>(SelectObject(hdc, pen.get()));
+    HBRUSH old_brush = static_cast<HBRUSH>(SelectObject(hdc, GetStockObject(NULL_BRUSH)));
+
+    Rectangle(hdc, rect.left, rect.top, rect.right, rect.bottom);
+
+    SelectObject(hdc, old_pen);
+    SelectObject(hdc, old_brush);
+
+    SetBkMode(hdc, TRANSPARENT);
+    SetTextColor(hdc, theme_manager::dark_text);
+
+    std::array<wchar_t, 256> text{};
+    GetWindowTextW(lpdis->hwndItem, text.data(), static_cast<int>(text.size()));
+
+    DrawTextW(hdc, text.data(), -1, &rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+}
+
+void main_window::handle_paint() {
+    PAINTSTRUCT ps{};
+    HDC hdc = BeginPaint(hwnd_, &ps);
+
+    if (list_view_) {
+        RECT list_rect{};
+        GetWindowRect(list_view_->get_handle(), &list_rect);
+        MapWindowPoints(HWND_DESKTOP, hwnd_, reinterpret_cast<LPPOINT>(&list_rect), 2);
+        InflateRect(&list_rect, 1, 1);
+
+        pen_handle pen(CreatePen(PS_SOLID, 1, theme_manager::dark_border));
+        HPEN old_pen = static_cast<HPEN>(SelectObject(hdc, pen.get()));
+        HBRUSH old_brush = static_cast<HBRUSH>(SelectObject(hdc, GetStockObject(NULL_BRUSH)));
+
+        Rectangle(hdc, list_rect.left, list_rect.top, list_rect.right, list_rect.bottom);
+
+        SelectObject(hdc, old_pen);
+        SelectObject(hdc, old_brush);
+    }
+
+    EndPaint(hwnd_, &ps);
+}
+
+void main_window::open_selected_path() {
+    if (!list_view_) {
+        return;
+    }
+
+    auto selected = list_view_->get_selected_item();
+    if (!selected.has_value() || selected.value() >= static_cast<int>(paths_.size())) {
+        dialog_manager::show_message(
+            hwnd_,
+            L"Please select a folder first!",
+            L"Warning",
+            MB_OK | MB_ICONWARNING
+        );
+        return;
+    }
+
+    open_path_in_explorer(paths_[selected.value()]);
+}
+
+void main_window::copy_selected_path() {
+    if (!list_view_) {
+        return;
+    }
+
+    auto selected = list_view_->get_selected_item();
+    if (!selected.has_value() || selected.value() >= static_cast<int>(paths_.size())) {
+        dialog_manager::show_message(
+            hwnd_,
+            L"Please select a folder first!",
+            L"Warning",
+            MB_OK | MB_ICONWARNING
+        );
+        return;
+    }
+
+    if (clipboard_manager::copy_to_clipboard(paths_[selected.value()])) {
+        dialog_manager::show_message(
+            hwnd_,
+            L"Path copied to clipboard!",
+            L"Success",
+            MB_OK | MB_ICONINFORMATION
+        );
+    }
+}
+
+void main_window::add_new_path() {
+    if (!dialog_) {
+        return;
+    }
+
+    auto new_path = dialog_->show_input_dialog(hwnd_, L"Add Path");
+    if (new_path.has_value() && !new_path.value().empty()) {
+        paths_.push_back(new_path.value());
+        if (list_view_) {
+            list_view_->update_items(paths_);
+        }
+    }
+}
+
+void main_window::edit_selected_path() {
+    if (!list_view_ || !dialog_) {
+        return;
+    }
+
+    auto selected = list_view_->get_selected_item();
+    if (!selected.has_value() || selected.value() >= static_cast<int>(paths_.size())) {
+        dialog_manager::show_message(
+            hwnd_,
+            L"Please select a folder to edit!",
+            L"Warning",
+            MB_OK | MB_ICONWARNING
+        );
+        return;
+    }
+
+    auto edited_path = dialog_->show_input_dialog(
+        hwnd_,
+        L"Edit Path",
+        paths_[selected.value()]
+    );
+
+    if (edited_path.has_value() && !edited_path.value().empty()) {
+        paths_[selected.value()] = edited_path.value();
+        list_view_->update_items(paths_);
+    }
+}
+
+void main_window::delete_selected_path() {
+    if (!list_view_) {
+        return;
+    }
+
+    auto selected = list_view_->get_selected_item();
+    if (!selected.has_value() || selected.value() >= static_cast<int>(paths_.size())) {
+        dialog_manager::show_message(
+            hwnd_,
+            L"Please select a folder to delete!",
+            L"Warning",
+            MB_OK | MB_ICONWARNING
+        );
+        return;
+    }
+
+    if (dialog_manager::show_confirmation(
+            hwnd_,
+            L"Are you sure you want to delete this entry?",
+            L"Confirm Delete"
+        )) {
+        paths_.erase(paths_.begin() + selected.value());
+        list_view_->update_items(paths_);
+    }
+}
+
+void main_window::open_path_in_explorer(const std::wstring& path) const noexcept {
+    ShellExecuteW(nullptr, L"open", path.c_str(), nullptr, nullptr, SW_SHOW);
+}
+
+} // namespace windows_paths_util

@@ -1,0 +1,294 @@
+{
+  "block": "Superscripts and Subscripts",
+  "count": 48,
+  "characters": [
+    {
+      "decimal": 8304,
+      "hex": "U+2070",
+      "char": "ⁱ",
+      "name": "Character 8304"
+    },
+    {
+      "decimal": 8305,
+      "hex": "U+2071",
+      "char": "⁲",
+      "name": "Character 8305"
+    },
+    {
+      "decimal": 8306,
+      "hex": "U+2072",
+      "char": "⁳",
+      "name": "Character 8306"
+    },
+    {
+      "decimal": 8307,
+      "hex": "U+2073",
+      "char": "⁴",
+      "name": "Character 8307"
+    },
+    {
+      "decimal": 8308,
+      "hex": "U+2074",
+      "char": "⁵",
+      "name": "Character 8308"
+    },
+    {
+      "decimal": 8309,
+      "hex": "U+2075",
+      "char": "⁶",
+      "name": "Character 8309"
+    },
+    {
+      "decimal": 8310,
+      "hex": "U+2076",
+      "char": "⁷",
+      "name": "Character 8310"
+    },
+    {
+      "decimal": 8311,
+      "hex": "U+2077",
+      "char": "⁸",
+      "name": "Character 8311"
+    },
+    {
+      "decimal": 8312,
+      "hex": "U+2078",
+      "char": "⁹",
+      "name": "Character 8312"
+    },
+    {
+      "decimal": 8313,
+      "hex": "U+2079",
+      "char": "⁺",
+      "name": "Character 8313"
+    },
+    {
+      "decimal": 8314,
+      "hex": "U+207A",
+      "char": "⁻",
+      "name": "Character 8314"
+    },
+    {
+      "decimal": 8315,
+      "hex": "U+207B",
+      "char": "⁼",
+      "name": "Character 8315"
+    },
+    {
+      "decimal": 8316,
+      "hex": "U+207C",
+      "char": "⁽",
+      "name": "Character 8316"
+    },
+    {
+      "decimal": 8317,
+      "hex": "U+207D",
+      "char": "⁾",
+      "name": "Character 8317"
+    },
+    {
+      "decimal": 8318,
+      "hex": "U+207E",
+      "char": "ⁿ",
+      "name": "Character 8318"
+    },
+    {
+      "decimal": 8319,
+      "hex": "U+207F",
+      "char": "₀",
+      "name": "Character 8319"
+    },
+    {
+      "decimal": 8320,
+      "hex": "U+2080",
+      "char": "₁",
+      "name": "Character 8320"
+    },
+    {
+      "decimal": 8321,
+      "hex": "U+2081",
+      "char": "₂",
+      "name": "Character 8321"
+    },
+    {
+      "decimal": 8322,
+      "hex": "U+2082",
+      "char": "₃",
+      "name": "Character 8322"
+    },
+    {
+      "decimal": 8323,
+      "hex": "U+2083",
+      "char": "₄",
+      "name": "Character 8323"
+    },
+    {
+      "decimal": 8324,
+      "hex": "U+2084",
+      "char": "₅",
+      "name": "Character 8324"
+    },
+    {
+      "decimal": 8325,
+      "hex": "U+2085",
+      "char": "₆",
+      "name": "Character 8325"
+    },
+    {
+      "decimal": 8326,
+      "hex": "U+2086",
+      "char": "₇",
+      "name": "Character 8326"
+    },
+    {
+      "decimal": 8327,
+      "hex": "U+2087",
+      "char": "₈",
+      "name": "Character 8327"
+    },
+    {
+      "decimal": 8328,
+      "hex": "U+2088",
+      "char": "₉",
+      "name": "Character 8328"
+    },
+    {
+      "decimal": 8329,
+      "hex": "U+2089",
+      "char": "₊",
+      "name": "Character 8329"
+    },
+    {
+      "decimal": 8330,
+      "hex": "U+208A",
+      "char": "₋",
+      "name": "Character 8330"
+    },
+    {
+      "decimal": 8331,
+      "hex": "U+208B",
+      "char": "₌",
+      "name": "Character 8331"
+    },
+    {
+      "decimal": 8332,
+      "hex": "U+208C",
+      "char": "₍",
+      "name": "Character 8332"
+    },
+    {
+      "decimal": 8333,
+      "hex": "U+208D",
+      "char": "₎",
+      "name": "Character 8333"
+    },
+    {
+      "decimal": 8334,
+      "hex": "U+208E",
+      "char": "₏",
+      "name": "Character 8334"
+    },
+    {
+      "decimal": 8335,
+      "hex": "U+208F",
+      "char": "ₐ",
+      "name": "Character 8335"
+    },
+    {
+      "decimal": 8336,
+      "hex": "U+2090",
+      "char": "ₑ",
+      "name": "Character 8336"
+    },
+    {
+      "decimal": 8337,
+      "hex": "U+2091",
+      "char": "ₒ",
+      "name": "Character 8337"
+    },
+    {
+      "decimal": 8338,
+      "hex": "U+2092",
+      "char": "ₓ",
+      "name": "Character 8338"
+    },
+    {
+      "decimal": 8339,
+      "hex": "U+2093",
+      "char": "ₔ",
+      "name": "Character 8339"
+    },
+    {
+      "decimal": 8340,
+      "hex": "U+2094",
+      "char": "ₕ",
+      "name": "Character 8340"
+    },
+    {
+      "decimal": 8341,
+      "hex": "U+2095",
+      "char": "ₖ",
+      "name": "Character 8341"
+    },
+    {
+      "decimal": 8342,
+      "hex": "U+2096",
+      "char": "ₗ",
+      "name": "Character 8342"
+    },
+    {
+      "decimal": 8343,
+      "hex": "U+2097",
+      "char": "ₘ",
+      "name": "Character 8343"
+    },
+    {
+      "decimal": 8344,
+      "hex": "U+2098",
+      "char": "ₙ",
+      "name": "Character 8344"
+    },
+    {
+      "decimal": 8345,
+      "hex": "U+2099",
+      "char": "ₚ",
+      "name": "Character 8345"
+    },
+    {
+      "decimal": 8346,
+      "hex": "U+209A",
+      "char": "ₛ",
+      "name": "Character 8346"
+    },
+    {
+      "decimal": 8347,
+      "hex": "U+209B",
+      "char": "ₜ",
+      "name": "Character 8347"
+    },
+    {
+      "decimal": 8348,
+      "hex": "U+209C",
+      "char": "₝",
+      "name": "Character 8348"
+    },
+    {
+      "decimal": 8349,
+      "hex": "U+209D",
+      "char": "₞",
+      "name": "Character 8349"
+    },
+    {
+      "decimal": 8350,
+      "hex": "U+209E",
+      "char": "₟",
+      "name": "Character 8350"
+    },
+    {
+      "decimal": 8351,
+      "hex": "U+209F",
+      "char": "C",
+      "name": "Character 8351"
+    }
+  ]
+}

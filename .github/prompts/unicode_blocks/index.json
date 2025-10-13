@@ -1,0 +1,131 @@
+{
+  "total_blocks": 25,
+  "total_characters": 3023,
+  "blocks": {
+    "Arrows": {
+      "file": "arrows.json",
+      "count": 112,
+      "range": "U+2190 to U+21FF"
+    },
+    "Block Elements": {
+      "file": "block-elements.json",
+      "count": 32,
+      "range": "U+2580 to U+259F"
+    },
+    "Box Drawing": {
+      "file": "box-drawing.json",
+      "count": 128,
+      "range": "U+2500 to U+257F"
+    },
+    "Control Pictures": {
+      "file": "control-pictures.json",
+      "count": 64,
+      "range": "U+2400 to U+243F"
+    },
+    "Currency Symbols": {
+      "file": "currency-symbols.json",
+      "count": 49,
+      "range": "U+20A0 to U+20CF"
+    },
+    "Dingbats": {
+      "file": "dingbats.json",
+      "count": 177,
+      "range": "U+2700 to U+27BF"
+    },
+    "Enclosed Alphanumerics": {
+      "file": "enclosed-alphanumerics.json",
+      "count": 160,
+      "range": "U+2460 to U+24FF"
+    },
+    "General Punctuation": {
+      "file": "general-punctuation.json",
+      "count": 98,
+      "range": "U+2000 to U+206F"
+    },
+    "Geometric Shapes": {
+      "file": "geometric-shapes.json",
+      "count": 94,
+      "range": "U+25A0 to U+25FF"
+    },
+    "Geometric Shapes Extended": {
+      "file": "geometric-shapes-extended.json",
+      "count": 88,
+      "range": "U+1F781 to U+1F7D8"
+    },
+    "Greek and Coptic": {
+      "file": "greek-and-coptic.json",
+      "count": 58,
+      "range": "U+0391 to U+03E5"
+    },
+    "Letterlike Symbols": {
+      "file": "letterlike-symbols.json",
+      "count": 80,
+      "range": "U+2100 to U+214F"
+    },
+    "Mathematical Operators": {
+      "file": "mathematical-operators.json",
+      "count": 256,
+      "range": "U+2200 to U+22FF"
+    },
+    "Miscellaneous Mathematical Symbols-A": {
+      "file": "miscellaneous-mathematical-symbols-a.json",
+      "count": 48,
+      "range": "U+27C0 to U+27EF"
+    },
+    "Miscellaneous Mathematical Symbols-B": {
+      "file": "miscellaneous-mathematical-symbols-b.json",
+      "count": 132,
+      "range": "U+2980 to U+29FF"
+    },
+    "Miscellaneous Symbols": {
+      "file": "miscellaneous-symbols.json",
+      "count": 225,
+      "range": "U+2600 to U+26FF"
+    },
+    "Miscellaneous Symbols and Pictographs": {
+      "file": "miscellaneous-symbols-and-pictographs.json",
+      "count": 130,
+      "range": "U+1F321 to U+1F5F9"
+    },
+    "Miscellaneous Technical": {
+      "file": "miscellaneous-technical.json",
+      "count": 248,
+      "range": "U+2300 to U+23FF"
+    },
+    "Number Forms": {
+      "file": "number-forms.json",
+      "count": 64,
+      "range": "U+2150 to U+218F"
+    },
+    "Superscripts and Subscripts": {
+      "file": "superscripts-and-subscripts.json",
+      "count": 48,
+      "range": "U+2070 to U+209F"
+    },
+    "Supplemental Arrows-A": {
+      "file": "supplemental-arrows-a.json",
+      "count": 15,
+      "range": "U+27F0 to U+27FE"
+    },
+    "Supplemental Arrows-B": {
+      "file": "supplemental-arrows-b.json",
+      "count": 128,
+      "range": "U+2900 to U+297F"
+    },
+    "Supplemental Arrows-C": {
+      "file": "supplemental-arrows-c.json",
+      "count": 256,
+      "range": "U+1F800 to U+1F8FF"
+    },
+    "Supplemental Mathematical Operators": {
+      "file": "supplemental-mathematical-operators.json",
+      "count": 256,
+      "range": "U+2A00 to U+2AFF"
+    },
+    "Unknown": {
+      "file": "unknown.json",
+      "count": 77,
+      "range": "U+0000 to U+70E0"
+    }
+  }
+}

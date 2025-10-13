@@ -1,0 +1,570 @@
+{
+  "block": "Geometric Shapes",
+  "count": 94,
+  "characters": [
+    {
+      "decimal": 9632,
+      "hex": "U+25A0",
+      "char": "□",
+      "name": "Character 9632"
+    },
+    {
+      "decimal": 9633,
+      "hex": "U+25A1",
+      "char": "▢",
+      "name": "Character 9633"
+    },
+    {
+      "decimal": 9634,
+      "hex": "U+25A2",
+      "char": "▣",
+      "name": "Character 9634"
+    },
+    {
+      "decimal": 9635,
+      "hex": "U+25A3",
+      "char": "▤",
+      "name": "Character 9635"
+    },
+    {
+      "decimal": 9636,
+      "hex": "U+25A4",
+      "char": "▥",
+      "name": "Character 9636"
+    },
+    {
+      "decimal": 9637,
+      "hex": "U+25A5",
+      "char": "▦",
+      "name": "Character 9637"
+    },
+    {
+      "decimal": 9638,
+      "hex": "U+25A6",
+      "char": "▧",
+      "name": "Character 9638"
+    },
+    {
+      "decimal": 9639,
+      "hex": "U+25A7",
+      "char": "▨",
+      "name": "Character 9639"
+    },
+    {
+      "decimal": 9640,
+      "hex": "U+25A8",
+      "char": "▩",
+      "name": "Character 9640"
+    },
+    {
+      "decimal": 9641,
+      "hex": "U+25A9",
+      "char": "▪",
+      "name": "Character 9641"
+    },
+    {
+      "decimal": 9642,
+      "hex": "U+25AA",
+      "char": "▫",
+      "name": "Character 9642"
+    },
+    {
+      "decimal": 9643,
+      "hex": "U+25AB",
+      "char": "▬",
+      "name": "Character 9643"
+    },
+    {
+      "decimal": 9644,
+      "hex": "U+25AC",
+      "char": "▭",
+      "name": "Character 9644"
+    },
+    {
+      "decimal": 9645,
+      "hex": "U+25AD",
+      "char": "▮",
+      "name": "Character 9645"
+    },
+    {
+      "decimal": 9646,
+      "hex": "U+25AE",
+      "char": "▯",
+      "name": "Character 9646"
+    },
+    {
+      "decimal": 9647,
+      "hex": "U+25AF",
+      "char": "▰",
+      "name": "Character 9647"
+    },
+    {
+      "decimal": 9648,
+      "hex": "U+25B0",
+      "char": "▱",
+      "name": "Character 9648"
+    },
+    {
+      "decimal": 9649,
+      "hex": "U+25B1",
+      "char": "▲",
+      "name": "Character 9649"
+    },
+    {
+      "decimal": 9650,
+      "hex": "U+25B2",
+      "char": "△",
+      "name": "Character 9650"
+    },
+    {
+      "decimal": 9651,
+      "hex": "U+25B3",
+      "char": "▴",
+      "name": "Character 9651"
+    },
+    {
+      "decimal": 9652,
+      "hex": "U+25B4",
+      "char": "▵",
+      "name": "Character 9652"
+    },
+    {
+      "decimal": 9653,
+      "hex": "U+25B5",
+      "char": "▶",
+      "name": "Character 9653"
+    },
+    {
+      "decimal": 9654,
+      "hex": "U+25B6",
+      "char": "▷",
+      "name": "Character 9654"
+    },
+    {
+      "decimal": 9655,
+      "hex": "U+25B7",
+      "char": "▸",
+      "name": "Character 9655"
+    },
+    {
+      "decimal": 9656,
+      "hex": "U+25B8",
+      "char": "▹",
+      "name": "Character 9656"
+    },
+    {
+      "decimal": 9657,
+      "hex": "U+25B9",
+      "char": "►",
+      "name": "Character 9657"
+    },
+    {
+      "decimal": 9658,
+      "hex": "U+25BA",
+      "char": "▻",
+      "name": "Character 9658"
+    },
+    {
+      "decimal": 9659,
+      "hex": "U+25BB",
+      "char": "▼",
+      "name": "Character 9659"
+    },
+    {
+      "decimal": 9660,
+      "hex": "U+25BC",
+      "char": "▽",
+      "name": "Character 9660"
+    },
+    {
+      "decimal": 9661,
+      "hex": "U+25BD",
+      "char": "▾",
+      "name": "Character 9661"
+    },
+    {
+      "decimal": 9662,
+      "hex": "U+25BE",
+      "char": "▿",
+      "name": "Character 9662"
+    },
+    {
+      "decimal": 9663,
+      "hex": "U+25BF",
+      "char": "◀",
+      "name": "Character 9663"
+    },
+    {
+      "decimal": 9664,
+      "hex": "U+25C0",
+      "char": "◁",
+      "name": "Character 9664"
+    },
+    {
+      "decimal": 9665,
+      "hex": "U+25C1",
+      "char": "◂",
+      "name": "Character 9665"
+    },
+    {
+      "decimal": 9666,
+      "hex": "U+25C2",
+      "char": "◃",
+      "name": "Character 9666"
+    },
+    {
+      "decimal": 9667,
+      "hex": "U+25C3",
+      "char": "◄",
+      "name": "Character 9667"
+    },
+    {
+      "decimal": 9668,
+      "hex": "U+25C4",
+      "char": "◅",
+      "name": "Character 9668"
+    },
+    {
+      "decimal": 9669,
+      "hex": "U+25C5",
+      "char": "◆",
+      "name": "Character 9669"
+    },
+    {
+      "decimal": 9670,
+      "hex": "U+25C6",
+      "char": "◇",
+      "name": "Character 9670"
+    },
+    {
+      "decimal": 9671,
+      "hex": "U+25C7",
+      "char": "◈",
+      "name": "Character 9671"
+    },
+    {
+      "decimal": 9672,
+      "hex": "U+25C8",
+      "char": "◉",
+      "name": "Character 9672"
+    },
+    {
+      "decimal": 9673,
+      "hex": "U+25C9",
+      "char": "◊",
+      "name": "Character 9673"
+    },
+    {
+      "decimal": 9674,
+      "hex": "U+25CA",
+      "char": "○",
+      "name": "Character 9674"
+    },
+    {
+      "decimal": 9675,
+      "hex": "U+25CB",
+      "char": "◌",
+      "name": "Character 9675"
+    },
+    {
+      "decimal": 9676,
+      "hex": "U+25CC",
+      "char": "◍",
+      "name": "Character 9676"
+    },
+    {
+      "decimal": 9677,
+      "hex": "U+25CD",
+      "char": "◎",
+      "name": "Character 9677"
+    },
+    {
+      "decimal": 9678,
+      "hex": "U+25CE",
+      "char": "●",
+      "name": "Character 9678"
+    },
+    {
+      "decimal": 9679,
+      "hex": "U+25CF",
+      "char": "◐",
+      "name": "Character 9679"
+    },
+    {
+      "decimal": 9680,
+      "hex": "U+25D0",
+      "char": "◑",
+      "name": "Character 9680"
+    },
+    {
+      "decimal": 9681,
+      "hex": "U+25D1",
+      "char": "◒",
+      "name": "Character 9681"
+    },
+    {
+      "decimal": 9682,
+      "hex": "U+25D2",
+      "char": "◓",
+      "name": "Character 9682"
+    },
+    {
+      "decimal": 9683,
+      "hex": "U+25D3",
+      "char": "◔",
+      "name": "Character 9683"
+    },
+    {
+      "decimal": 9684,
+      "hex": "U+25D4",
+      "char": "◕",
+      "name": "Character 9684"
+    },
+    {
+      "decimal": 9685,
+      "hex": "U+25D5",
+      "char": "◖",
+      "name": "Character 9685"
+    },
+    {
+      "decimal": 9686,
+      "hex": "U+25D6",
+      "char": "◗",
+      "name": "Character 9686"
+    },
+    {
+      "decimal": 9687,
+      "hex": "U+25D7",
+      "char": "◘",
+      "name": "Character 9687"
+    },
+    {
+      "decimal": 9688,
+      "hex": "U+25D8",
+      "char": "◙",
+      "name": "Character 9688"
+    },
+    {
+      "decimal": 9689,
+      "hex": "U+25D9",
+      "char": "◚",
+      "name": "Character 9689"
+    },
+    {
+      "decimal": 9690,
+      "hex": "U+25DA",
+      "char": "◛",
+      "name": "Character 9690"
+    },
+    {
+      "decimal": 9691,
+      "hex": "U+25DB",
+      "char": "◜",
+      "name": "Character 9691"
+    },
+    {
+      "decimal": 9692,
+      "hex": "U+25DC",
+      "char": "◝",
+      "name": "Character 9692"
+    },
+    {
+      "decimal": 9693,
+      "hex": "U+25DD",
+      "char": "◞",
+      "name": "Character 9693"
+    },
+    {
+      "decimal": 9694,
+      "hex": "U+25DE",
+      "char": "◟",
+      "name": "Character 9694"
+    },
+    {
+      "decimal": 9695,
+      "hex": "U+25DF",
+      "char": "◠",
+      "name": "Character 9695"
+    },
+    {
+      "decimal": 9696,
+      "hex": "U+25E0",
+      "char": "◡",
+      "name": "Character 9696"
+    },
+    {
+      "decimal": 9697,
+      "hex": "U+25E1",
+      "char": "◢",
+      "name": "Character 9697"
+    },
+    {
+      "decimal": 9698,
+      "hex": "U+25E2",
+      "char": "◣",
+      "name": "Character 9698"
+    },
+    {
+      "decimal": 9699,
+      "hex": "U+25E3",
+      "char": "◤",
+      "name": "Character 9699"
+    },
+    {
+      "decimal": 9700,
+      "hex": "U+25E4",
+      "char": "◥",
+      "name": "Character 9700"
+    },
+    {
+      "decimal": 9701,
+      "hex": "U+25E5",
+      "char": "◦",
+      "name": "Character 9701"
+    },
+    {
+      "decimal": 9702,
+      "hex": "U+25E6",
+      "char": "◧",
+      "name": "Character 9702"
+    },
+    {
+      "decimal": 9703,
+      "hex": "U+25E7",
+      "char": "◨",
+      "name": "Character 9703"
+    },
+    {
+      "decimal": 9704,
+      "hex": "U+25E8",
+      "char": "◩",
+      "name": "Character 9704"
+    },
+    {
+      "decimal": 9705,
+      "hex": "U+25E9",
+      "char": "◪",
+      "name": "Character 9705"
+    },
+    {
+      "decimal": 9706,
+      "hex": "U+25EA",
+      "char": "◫",
+      "name": "Character 9706"
+    },
+    {
+      "decimal": 9707,
+      "hex": "U+25EB",
+      "char": "◬",
+      "name": "Character 9707"
+    },
+    {
+      "decimal": 9708,
+      "hex": "U+25EC",
+      "char": "◭",
+      "name": "Character 9708"
+    },
+    {
+      "decimal": 9709,
+      "hex": "U+25ED",
+      "char": "◮",
+      "name": "Character 9709"
+    },
+    {
+      "decimal": 9710,
+      "hex": "U+25EE",
+      "char": "◯",
+      "name": "Character 9710"
+    },
+    {
+      "decimal": 9711,
+      "hex": "U+25EF",
+      "char": "◰",
+      "name": "Character 9711"
+    },
+    {
+      "decimal": 9712,
+      "hex": "U+25F0",
+      "char": "◱",
+      "name": "Character 9712"
+    },
+    {
+      "decimal": 9713,
+      "hex": "U+25F1",
+      "char": "◲",
+      "name": "Character 9713"
+    },
+    {
+      "decimal": 9714,
+      "hex": "U+25F2",
+      "char": "◳",
+      "name": "Character 9714"
+    },
+    {
+      "decimal": 9715,
+      "hex": "U+25F3",
+      "char": "◴",
+      "name": "Character 9715"
+    },
+    {
+      "decimal": 9716,
+      "hex": "U+25F4",
+      "char": "◵",
+      "name": "Character 9716"
+    },
+    {
+      "decimal": 9717,
+      "hex": "U+25F5",
+      "char": "◶",
+      "name": "Character 9717"
+    },
+    {
+      "decimal": 9718,
+      "hex": "U+25F6",
+      "char": "◷",
+      "name": "Character 9718"
+    },
+    {
+      "decimal": 9719,
+      "hex": "U+25F7",
+      "char": "◸",
+      "name": "Character 9719"
+    },
+    {
+      "decimal": 9720,
+      "hex": "U+25F8",
+      "char": "◹",
+      "name": "Character 9720"
+    },
+    {
+      "decimal": 9721,
+      "hex": "U+25F9",
+      "char": "◺",
+      "name": "Character 9721"
+    },
+    {
+      "decimal": 9722,
+      "hex": "U+25FA",
+      "char": "◻",
+      "name": "Character 9722"
+    },
+    {
+      "decimal": 9723,
+      "hex": "U+25FB",
+      "char": "◼",
+      "name": "Character 9723"
+    },
+    {
+      "decimal": 9726,
+      "hex": "U+25FE",
+      "char": "◿",
+      "name": "Character 9726"
+    },
+    {
+      "decimal": 9727,
+      "hex": "U+25FF",
+      "char": "▀",
+      "name": "Character 9727"
+    }
+  ]
+}

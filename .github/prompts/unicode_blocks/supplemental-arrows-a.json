@@ -1,0 +1,96 @@
+{
+  "block": "Supplemental Arrows-A",
+  "count": 15,
+  "characters": [
+    {
+      "decimal": 10224,
+      "hex": "U+27F0",
+      "char": "⟱",
+      "name": "Character 10224"
+    },
+    {
+      "decimal": 10225,
+      "hex": "U+27F1",
+      "char": "⟲",
+      "name": "Character 10225"
+    },
+    {
+      "decimal": 10226,
+      "hex": "U+27F2",
+      "char": "⟳",
+      "name": "Character 10226"
+    },
+    {
+      "decimal": 10227,
+      "hex": "U+27F3",
+      "char": "⟴",
+      "name": "Character 10227"
+    },
+    {
+      "decimal": 10228,
+      "hex": "U+27F4",
+      "char": "⟵",
+      "name": "Character 10228"
+    },
+    {
+      "decimal": 10229,
+      "hex": "U+27F5",
+      "char": "⟶",
+      "name": "Character 10229"
+    },
+    {
+      "decimal": 10230,
+      "hex": "U+27F6",
+      "char": "⟷",
+      "name": "Character 10230"
+    },
+    {
+      "decimal": 10231,
+      "hex": "U+27F7",
+      "char": "⟸",
+      "name": "Character 10231"
+    },
+    {
+      "decimal": 10232,
+      "hex": "U+27F8",
+      "char": "⟹",
+      "name": "Character 10232"
+    },
+    {
+      "decimal": 10233,
+      "hex": "U+27F9",
+      "char": "⟺",
+      "name": "Character 10233"
+    },
+    {
+      "decimal": 10234,
+      "hex": "U+27FA",
+      "char": "⟻",
+      "name": "Character 10234"
+    },
+    {
+      "decimal": 10235,
+      "hex": "U+27FB",
+      "char": "⟼",
+      "name": "Character 10235"
+    },
+    {
+      "decimal": 10236,
+      "hex": "U+27FC",
+      "char": "⟽",
+      "name": "Character 10236"
+    },
+    {
+      "decimal": 10237,
+      "hex": "U+27FD",
+      "char": "⟾",
+      "name": "Character 10237"
+    },
+    {
+      "decimal": 10238,
+      "hex": "U+27FE",
+      "char": "S",
+      "name": "Character 10238"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+#include "dialog_manager.h"
+#include <array>
+
+namespace windows_paths_util {
+
+// Static member initialization
+bool dialog_manager::is_class_registered_ = false;
+
+// Dialog state structure
+struct dialog_state {
+    std::wstring* result;
+    HWND edit_control;
+    bool ok_pressed;
+};
+
+dialog_manager::dialog_manager(HINSTANCE instance) noexcept
+    : instance_(instance) {
+    register_dialog_class(instance);
+}
+
+void dialog_manager::register_dialog_class(HINSTANCE instance) noexcept {
+    if (is_class_registered_) {
+        return;
+    }
+
+    WNDCLASSW wc{};
+    wc.lpfnWndProc = dialog_proc;
+    wc.hInstance = instance;
+    wc.lpszClassName = dialog_class_name_;
+    wc.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
+    wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+
+    if (RegisterClassW(&wc) != 0) {
+        is_class_registered_ = true;
+    }
+}
+
+LRESULT CALLBACK dialog_manager::dialog_proc(
+    HWND hdlg,
+    UINT msg,
+    WPARAM wparam,
+    LPARAM lparam
+) noexcept {
+    auto* state = reinterpret_cast<dialog_state*>(GetWindowLongPtrW(hdlg, GWLP_USERDATA));
+
+    switch (msg) {
+    case WM_CREATE: {
+        auto* create_struct = reinterpret_cast<CREATESTRUCT*>(lparam);
+        auto* new_state = static_cast<dialog_state*>(create_struct->lpCreateParams);
+        SetWindowLongPtrW(hdlg, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(new_state));
+
+        // Create controls
+        CreateWindowW(L"STATIC", L"Enter folder path:",
+                     WS_CHILD | WS_VISIBLE,
+                     10, 10, 260, 20,
+                     hdlg, nullptr, nullptr, nullptr);
+
+        new_state->edit_control = CreateWindowW(
+            L"EDIT", L"",
+            WS_CHILD | WS_VISIBLE | WS_BORDER | ES_AUTOHSCROLL,
+            10, 35, 260, 24,
+            hdlg, reinterpret_cast<HMENU>(1), nullptr, nullptr
+        );
+
+        if (new_state->result && !new_state->result->empty()) {
+            SetWindowTextW(new_state->edit_control, new_state->result->c_str());
+        }
+
+        CreateWindowW(L"BUTTON", L"OK",
+                     WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON,
+                     60, 70, 60, 28,
+                     hdlg, reinterpret_cast<HMENU>(2), nullptr, nullptr);
+
+        CreateWindowW(L"BUTTON", L"Cancel",
+                     WS_CHILD | WS_VISIBLE,
+                     140, 70, 60, 28,
+                     hdlg, reinterpret_cast<HMENU>(3), nullptr, nullptr);
+
+        SetFocus(new_state->edit_control);
+        return 0;
+    }
+
+    case WM_COMMAND:
+        if (state == nullptr) {
+            break;
+        }
+
+        if (LOWORD(wparam) == 2) { // OK button
+            std::array<wchar_t, MAX_PATH> buffer{};
+            GetWindowTextW(state->edit_control, buffer.data(), MAX_PATH);
+
+            if (state->result != nullptr) {
+                *state->result = buffer.data();
+            }
+
+            state->ok_pressed = true;
+            DestroyWindow(hdlg);
+            return 0;
+        }
+
+        if (LOWORD(wparam) == 3) { // Cancel button
+            state->ok_pressed = false;
+            DestroyWindow(hdlg);
+            return 0;
+        }
+        break;
+
+    case WM_CLOSE:
+        if (state != nullptr) {
+            state->ok_pressed = false;
+        }
+        DestroyWindow(hdlg);
+        return 0;
+
+    default:
+        break;
+    }
+
+    return DefWindowProcW(hdlg, msg, wparam, lparam);
+}
+
+std::optional<std::wstring> dialog_manager::show_input_dialog(
+    HWND parent,
+    const wchar_t* title,
+    const std::wstring& initial_value
+) const noexcept {
+    std::wstring result = initial_value;
+    dialog_state state{&result, nullptr, false};
+
+    HWND hdlg = CreateWindowExW(
+        WS_EX_DLGMODALFRAME,
+        dialog_class_name_,
+        title,
+        WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU,
+        CW_USEDEFAULT, CW_USEDEFAULT,
+        290, 140,
+        parent,
+        nullptr,
+        instance_,
+        &state
+    );
+
+    if (hdlg == nullptr) {
+        return std::nullopt;
+    }
+
+    ShowWindow(hdlg, SW_SHOW);
+    EnableWindow(parent, FALSE);
+
+    // Modal message loop
+    MSG msg{};
+    while (GetMessageW(&msg, nullptr, 0, 0)) {
+        if (msg.message == WM_QUIT) {
+            break;
+        }
+
+        if (!IsWindow(hdlg)) {
+            break;
+        }
+
+        TranslateMessage(&msg);
+        DispatchMessageW(&msg);
+    }
+
+    EnableWindow(parent, TRUE);
+    SetForegroundWindow(parent);
+
+    if (state.ok_pressed && !result.empty()) {
+        return result;
+    }
+
+    return std::nullopt;
+}
+
+void dialog_manager::show_message(
+    HWND parent,
+    const wchar_t* message,
+    const wchar_t* title,
+    UINT type
+) noexcept {
+    MessageBoxW(parent, message, title, type);
+}
+
+bool dialog_manager::show_confirmation(
+    HWND parent,
+    const wchar_t* message,
+    const wchar_t* title
+) noexcept {
+    return MessageBoxW(parent, message, title, MB_YESNO | MB_ICONQUESTION) == IDYES;
+}
+
+} // namespace windows_paths_util
